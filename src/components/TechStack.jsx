@@ -1,5 +1,6 @@
 import { motion } from "framer-motion";
 import SectionHeading from "./SectionHeading.jsx";
+import CameraReveal from "./CameraReveal.jsx";
 
 /* ── Data ─────────────────────────────────────────────────────── */
 
@@ -68,6 +69,7 @@ const cardVariants = {
 export default function TechStack() {
   return (
     <section id="stack" className="relative mx-auto max-w-6xl px-6 py-28 sm:px-10">
+      <CameraReveal>
       <SectionHeading
         eyebrow="tech_stack"
         title={
@@ -151,6 +153,7 @@ export default function TechStack() {
           ))}
         </div>
       </motion.div>
+      </CameraReveal>
     </section>
   );
 }

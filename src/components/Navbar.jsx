@@ -4,6 +4,7 @@ import { motion, useScroll, AnimatePresence } from "framer-motion";
 const LINKS = [
   { label: "Stack", href: "#stack" },
   { label: "Projects", href: "#projects" },
+  { label: "Beyond", href: "#personal" },
   { label: "Contact", href: "#contact" },
 ];
 

@@ -5,17 +5,6 @@ import {
   useScroll,
   useTransform,
 } from "framer-motion";
-import LottieBlock from "./LottieBlock.jsx";
-
-/* ────────────────────────────────────────────────────────────────
- * 🎬 FABLE DROP-IN ① — Hero neural-network animation
- *
- * 1. Export your Fable animation as Lottie JSON
- * 2. Save it as  src/assets/lottie/hero-neural-network.json
- * 3. Uncomment the import below and delete the `null` line
- * ──────────────────────────────────────────────────────────────── */
-// import heroAnimation from "../assets/lottie/hero-neural-network.json";
-const heroAnimation = null; // ← delete once the import above is live
 
 const ROLES = [
   "AI/ML Engineer",
@@ -41,18 +30,28 @@ const headlineWord = {
 };
 
 export default function Hero() {
-  /* parallax: content drifts up + fades as you scroll away */
+  /* camera pull-back: as you scroll away the hero recedes into the
+     depths — drifts up, shrinks along Z, tips back and defocuses */
   const { scrollY } = useScroll();
   const contentY = useTransform(scrollY, [0, 600], [0, 120]);
-  const contentOpacity = useTransform(scrollY, [0, 500], [1, 0.15]);
+  const contentScale = useTransform(scrollY, [0, 600], [1, 0.93]);
+  const contentRotateX = useTransform(scrollY, [0, 600], [0, -7]);
+  const contentOpacity = useTransform(scrollY, [0, 550], [1, 0.1]);
 
   return (
     <section
       id="top"
       className="relative flex min-h-screen items-center overflow-hidden px-6 pt-24 sm:px-10"
+      style={{ perspective: 1200 }}
     >
       <motion.div
-        style={{ y: contentY, opacity: contentOpacity }}
+        style={{
+          y: contentY,
+          scale: contentScale,
+          rotateX: contentRotateX,
+          opacity: contentOpacity,
+          transformStyle: "preserve-3d",
+        }}
         className="mx-auto grid w-full max-w-6xl items-center gap-14 lg:grid-cols-2"
       >
         {/* ── Left: copy ── */}
@@ -158,28 +157,31 @@ export default function Hero() {
           </motion.div>
         </div>
 
-        {/* ── Right: Fable hero animation ── */}
+        {/* ── Right: live ML terminal (pure CSS/Framer — no Lottie) ── */}
         <motion.div
           initial={{ opacity: 0, scale: 0.9 }}
           animate={{ opacity: 1, scale: 1 }}
           transition={{ duration: 1, delay: 0.5, ease: [0.22, 1, 0.36, 1] }}
           className="relative mx-auto w-full max-w-lg"
         >
-          {/* glow halo behind the animation */}
+          {/* glow halo behind the terminal */}
           <div className="absolute inset-0 -z-10 scale-90 rounded-full bg-neon-blue/10 blur-3xl" />
 
-          {/* animated gradient frame */}
-          <div className="animate-gradient-x rounded-3xl bg-gradient-to-r from-neon-cyan via-neon-blue to-neon-violet bg-[length:200%_200%] p-px">
-            <div className="glass relative overflow-hidden rounded-3xl bg-ink-900/80 p-6">
-              {/* scanline sweeping over the animation */}
-              <div className="animate-scan pointer-events-none absolute inset-x-0 h-12 bg-gradient-to-b from-transparent via-neon-cyan/10 to-transparent" />
-              <LottieBlock
-                animationData={heroAnimation}
-                label="hero-neural-network.json"
-                className="w-full"
-              />
+          {/* holographic idle drift */}
+          <motion.div
+            animate={{ rotateX: [1.5, -1.5, 1.5], rotateY: [-2.5, 2.5, -2.5] }}
+            transition={{ duration: 14, repeat: Infinity, ease: "easeInOut" }}
+            style={{ transformPerspective: 900 }}
+          >
+            {/* animated gradient frame */}
+            <div className="animate-gradient-x rounded-2xl bg-gradient-to-r from-neon-cyan via-neon-blue to-neon-violet bg-[length:200%_200%] p-px">
+              <div className="glass relative overflow-hidden rounded-2xl bg-ink-900/90">
+                {/* scanline sweeping over the terminal */}
+                <div className="animate-scan pointer-events-none absolute inset-x-0 h-12 bg-gradient-to-b from-transparent via-neon-cyan/10 to-transparent" />
+                <HeroTerminal />
+              </div>
             </div>
-          </div>
+          </motion.div>
 
           {/* floating tech chips orbiting the frame */}
           {[
@@ -251,5 +253,73 @@ function RoleTicker() {
         </motion.span>
       </motion.span>
     </AnimatePresence>
+  );
+}
+
+/* ── Animated training-run terminal ── */
+
+const TERMINAL_LINES = [
+  { text: "$ python train.py --model sentinel-v2", className: "text-slate-300" },
+  { text: "▸ streaming vitals … 128 wards online", className: "text-slate-500" },
+  { text: "▸ epoch 12/50 ━━━━━━━━━━ loss 0.041", className: "text-slate-500" },
+  { text: "▸ AUROC 0.94 ✓ serving via FastAPI", className: "text-neon-cyan" },
+  { text: "$ spark-submit --carbon-aware etl.py", className: "text-slate-300" },
+  { text: "▸ grid intensity LOW → executing now", className: "text-emerald-400" },
+  { text: "▸ pipeline green ✓ 18% CO₂ saved", className: "text-neon-cyan" },
+];
+
+const terminalContainer = {
+  hidden: {},
+  show: { transition: { staggerChildren: 0.7, delayChildren: 0.3 } },
+};
+const terminalLine = {
+  hidden: { opacity: 0, y: 6 },
+  show: { opacity: 1, y: 0, transition: { duration: 0.3 } },
+};
+
+function HeroTerminal() {
+  /* remount the line sequence every 8s so the log loops forever */
+  const [cycle, setCycle] = useState(0);
+  useEffect(() => {
+    const id = setInterval(() => setCycle((c) => c + 1), 8000);
+    return () => clearInterval(id);
+  }, []);
+
+  return (
+    <div className="p-5 sm:p-6">
+      {/* title bar */}
+      <div className="mb-4 flex items-center gap-2 border-b border-white/5 pb-3">
+        <span className="h-2.5 w-2.5 rounded-full bg-red-400/70" />
+        <span className="h-2.5 w-2.5 rounded-full bg-yellow-400/70" />
+        <span className="h-2.5 w-2.5 rounded-full bg-emerald-400/70" />
+        <span className="ml-3 font-mono text-xs text-slate-500">
+          shakthisurya@ml-rig: ~/pipelines
+        </span>
+      </div>
+
+      {/* log lines */}
+      <motion.div
+        key={cycle}
+        variants={terminalContainer}
+        initial="hidden"
+        animate="show"
+        className="min-h-[13.5rem] space-y-2 font-mono text-[13px] leading-relaxed sm:text-sm"
+      >
+        {TERMINAL_LINES.map((line) => (
+          <motion.p key={line.text} variants={terminalLine} className={line.className}>
+            {line.text}
+          </motion.p>
+        ))}
+        {/* blinking prompt */}
+        <motion.p variants={terminalLine} className="text-slate-300">
+          ${" "}
+          <motion.span
+            animate={{ opacity: [1, 0, 1] }}
+            transition={{ duration: 1, repeat: Infinity }}
+            className="inline-block h-4 w-2 translate-y-0.5 bg-neon-cyan"
+          />
+        </motion.p>
+      </motion.div>
+    </div>
   );
 }

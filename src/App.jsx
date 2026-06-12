@@ -4,15 +4,16 @@ import Navbar from "./components/Navbar.jsx";
 import Hero from "./components/Hero.jsx";
 import TechStack from "./components/TechStack.jsx";
 import Projects from "./components/Projects.jsx";
+import Personal from "./components/Personal.jsx";
 import Contact from "./components/Contact.jsx";
 
 /**
  * Portfolio — Shakthisurya S
  * Dark, neon-cyan/blue, scroll-driven. Sections:
- *   Hero → Tech Stack → Featured Projects → Contact/Footer
+ *   Hero → Tech Stack → Featured Projects → Beyond the Code → Contact
  *
- * 🎬 Fable / Lottie drop-in points are marked with "FABLE DROP-IN"
- *    comments inside Hero.jsx and Projects.jsx.
+ * Each section enters through <CameraReveal /> — a scroll-linked
+ * cinematic dolly-in (Z-zoom + rise + perspective tilt).
  */
 export default function App() {
   return (
@@ -29,6 +30,7 @@ export default function App() {
           <Hero />
           <TechStack />
           <Projects />
+          <Personal />
           <Contact />
         </main>
       </div>

@@ -1,10 +1,9 @@
 import { useRef } from "react";
 import { motion, useMotionValue, useSpring } from "framer-motion";
-import LottieBlock from "./LottieBlock.jsx";
 
 /**
- * ProjectCard — scroll-triggered entrance + 3D tilt that follows
- * the cursor (springy, holographic-card feel).
+ * ProjectCard — typography-first card with a per-project gradient accent
+ * and a springy 3D tilt that follows the cursor (holographic-card feel).
  */
 export default function ProjectCard({ project, index }) {
   const ref = useRef(null);
@@ -40,39 +39,50 @@ export default function ProjectCard({ project, index }) {
         ease: [0.22, 1, 0.36, 1],
       }}
       style={{ rotateX, rotateY, transformPerspective: 900 }}
-      className="glass group flex flex-col overflow-hidden rounded-2xl transition-colors duration-300 hover:border-neon-cyan/40 hover:shadow-neon-sm"
+      className="glass group relative flex flex-col overflow-hidden rounded-2xl p-7 transition-colors duration-300 hover:border-neon-cyan/40 hover:shadow-neon-sm"
     >
-      {/* Fable animation slot */}
-      <div className="relative border-b border-white/5 bg-ink-800/40 p-6">
-        <div className="animate-scan pointer-events-none absolute inset-x-0 h-8 bg-gradient-to-b from-transparent via-neon-cyan/10 to-transparent" />
-        <LottieBlock
-          animationData={project.animationData}
-          label={project.lottieFile}
-          className="mx-auto w-full max-w-[240px]"
-        />
+      {/* per-project gradient beam along the top edge */}
+      <div
+        className={`absolute inset-x-0 top-0 h-[3px] bg-gradient-to-r ${project.accent} opacity-70 transition-opacity duration-300 group-hover:opacity-100`}
+      />
+
+      {/* corner glow that wakes up on hover */}
+      <div className="absolute -right-12 -top-12 h-32 w-32 rounded-full bg-neon-cyan/0 blur-2xl transition-all duration-500 group-hover:bg-neon-cyan/15" />
+
+      {/* index + flyout arrow */}
+      <div className="mb-6 flex items-start justify-between">
+        <span
+          className={`bg-gradient-to-br ${project.accent} bg-clip-text font-display text-5xl font-bold text-transparent opacity-40 transition-opacity duration-300 group-hover:opacity-90`}
+        >
+          {project.index}
+        </span>
+        <span
+          aria-hidden
+          className="mt-1 font-display text-xl text-slate-600 transition-all duration-300 group-hover:-translate-y-1 group-hover:translate-x-1 group-hover:text-neon-cyan"
+        >
+          ↗
+        </span>
       </div>
 
-      <div className="flex flex-1 flex-col p-6">
-        <h3 className="font-display text-xl font-semibold text-white transition-colors group-hover:text-neon-cyan">
-          {project.title}
-        </h3>
-        <p className="mt-0.5 font-mono text-xs text-neon-cyan/80">
-          {project.tagline}
-        </p>
-        <p className="mt-3 flex-1 text-sm leading-relaxed text-slate-400">
-          {project.description}
-        </p>
+      <h3 className="font-display text-xl font-semibold text-white transition-colors group-hover:text-neon-cyan">
+        {project.title}
+      </h3>
+      <p className="mt-0.5 font-mono text-xs text-neon-cyan/80">
+        {project.tagline}
+      </p>
+      <p className="mt-3 flex-1 text-sm leading-relaxed text-slate-400">
+        {project.description}
+      </p>
 
-        <div className="mt-5 flex flex-wrap gap-2">
-          {project.tags.map((tag) => (
-            <span
-              key={tag}
-              className="rounded-md border border-neon-blue/30 bg-neon-blue/10 px-2 py-0.5 font-mono text-[11px] text-neon-cyan"
-            >
-              {tag}
-            </span>
-          ))}
-        </div>
+      <div className="mt-6 flex flex-wrap gap-2">
+        {project.tags.map((tag) => (
+          <span
+            key={tag}
+            className="rounded-md border border-neon-blue/30 bg-neon-blue/10 px-2 py-0.5 font-mono text-[11px] text-neon-cyan"
+          >
+            {tag}
+          </span>
+        ))}
       </div>
     </motion.article>
   );

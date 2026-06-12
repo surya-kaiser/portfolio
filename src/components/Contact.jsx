@@ -1,4 +1,5 @@
 import { motion } from "framer-motion";
+import CameraReveal from "./CameraReveal.jsx";
 
 const SOCIALS = [
   {
@@ -23,7 +24,8 @@ export default function Contact() {
       {/* bottom glow */}
       <div className="pointer-events-none absolute bottom-0 left-1/2 h-72 w-[60rem] -translate-x-1/2 rounded-full bg-neon-blue/10 blur-[120px]" />
 
-      <div className="relative mx-auto max-w-4xl text-center">
+      <CameraReveal className="relative mx-auto max-w-4xl" distance={80}>
+      <div className="text-center">
         <motion.p
           initial={{ opacity: 0, y: 24 }}
           whileInView={{ opacity: 1, y: 0 }}
@@ -56,13 +58,13 @@ export default function Contact() {
           ambitious data-platform ideas. My inbox compiles fast.
         </motion.p>
 
-        {/* primary email CTA */}
+        {/* primary email + phone CTAs */}
         <motion.div
           initial={{ opacity: 0, scale: 0.9 }}
           whileInView={{ opacity: 1, scale: 1 }}
           viewport={{ once: true, margin: "-80px" }}
           transition={{ duration: 0.6, delay: 0.3 }}
-          className="mt-9"
+          className="mt-9 flex flex-wrap items-center justify-center gap-4"
         >
           <a
             href="mailto:shakthisurya.s2023@gmail.com"
@@ -81,6 +83,24 @@ export default function Contact() {
               <path d="m22 6-10 7L2 6" />
             </svg>
             shakthisurya.s2023@gmail.com
+          </a>
+
+          <a
+            href="tel:+919363481642"
+            className="glass group inline-flex items-center gap-3 rounded-xl px-8 py-4 font-display text-lg font-semibold text-neon-cyan transition-all hover:border-neon-cyan/50 hover:shadow-neon"
+          >
+            <svg
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="2"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              className="h-5 w-5 transition-transform group-hover:-rotate-12"
+            >
+              <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92Z" />
+            </svg>
+            +91 93634 81642
           </a>
         </motion.div>
 
@@ -114,10 +134,11 @@ export default function Contact() {
         <div className="mt-16 border-t border-white/5 pt-6">
           <p className="font-mono text-xs text-slate-600">
             © 2026 Shakthisurya S · Designed &amp; engineered with React,
-            Tailwind, Framer Motion &amp; Fable
+            Tailwind &amp; Framer Motion
           </p>
         </div>
       </div>
+      </CameraReveal>
     </footer>
   );
 }
