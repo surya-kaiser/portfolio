@@ -1,0 +1,59 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ── Base ─────────────────────────────────────────────────────── */
+@layer base {
+  body {
+    @apply bg-ink-950 font-body text-slate-300 antialiased;
+    overflow-x: hidden;
+  }
+
+  ::selection {
+    @apply bg-neon-cyan/30 text-white;
+  }
+
+  /* Slim neon scrollbar */
+  ::-webkit-scrollbar {
+    width: 8px;
+  }
+  ::-webkit-scrollbar-track {
+    background: #02040a;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: linear-gradient(180deg, #22d3ee, #3b82f6);
+    border-radius: 8px;
+  }
+}
+
+/* ── Reusable futuristic utilities ────────────────────────────── */
+@layer components {
+  /* Frosted glass panel */
+  .glass {
+    @apply border border-white/10 bg-white/[0.03] backdrop-blur-md;
+  }
+
+  /* Neon headline glow */
+  .text-glow {
+    text-shadow:
+      0 0 18px rgba(34, 211, 238, 0.45),
+      0 0 60px rgba(59, 130, 246, 0.25);
+  }
+
+  /* Cyan→blue→violet animated gradient text */
+  .gradient-text {
+    @apply bg-gradient-to-r from-neon-cyan via-neon-blue to-neon-violet bg-clip-text text-transparent;
+    background-size: 200% 200%;
+    animation: gradient-x 6s ease infinite;
+  }
+
+  /* Blueprint grid backdrop (fades out toward the edges) */
+  .bg-grid {
+    background-image:
+      linear-gradient(rgba(34, 211, 238, 0.06) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(34, 211, 238, 0.06) 1px, transparent 1px);
+    background-size: 56px 56px;
+    mask-image: radial-gradient(ellipse 80% 70% at 50% 40%, black 35%, transparent 100%);
+    -webkit-mask-image: radial-gradient(ellipse 80% 70% at 50% 40%, black 35%, transparent 100%);
+  }
+}

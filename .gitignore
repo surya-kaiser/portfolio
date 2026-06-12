@@ -1,0 +1,16 @@
+# dependencies / build output
+node_modules/
+dist/
+
+# local tooling & editor state
+.claude/
+.vscode/
+*.local
+
+# logs
+npm-debug.log*
+*.log
+
+# OS cruft
+Thumbs.db
+.DS_Store
