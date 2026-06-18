@@ -1,4 +1,5 @@
 import { MotionConfig } from "framer-motion";
+import { Analytics } from "@vercel/analytics/react";
 import Background from "./components/Background.jsx";
 import Navbar from "./components/Navbar.jsx";
 import Hero from "./components/Hero.jsx";
@@ -34,6 +35,7 @@ export default function App() {
           <Contact />
         </main>
       </div>
+      <Analytics />
     </MotionConfig>
   );
 }
